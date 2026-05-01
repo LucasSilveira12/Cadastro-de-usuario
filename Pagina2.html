@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exibição de dados</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>✅ Cadastro Realizado!</h1>
+    <div class="dados-container">
+        <p><strong>Nome:</strong> <span id="nomeDisplay"></span></p>
+        <p><strong>Idade:</strong> <span id="idadeDisplay"></span> anos</p>
+        <p><strong>Email:</strong> <span id="emailDisplay"></span></p>
+    </div>
+    <button onclick="window.location.href='index.html'">Novo Cadastro</button>
+
+    <script>
+        // Retrieve data from localStorage
+        document.getElementById('nomeDisplay').textContent = localStorage.getItem('cadastroNome') || 'Não informado';
+        document.getElementById('idadeDisplay').textContent = localStorage.getItem('cadastroIdade') || 'Não informado';
+        document.getElementById('emailDisplay').textContent = localStorage.getItem('cadastroEmail') || 'Não informado';
+    </script>
+</body>
+</html>

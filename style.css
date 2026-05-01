@@ -1,0 +1,170 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --cor-primaria: #6366f1;
+    --cor-primaria-hover: #4f46e5;
+    --cor-texto: #1f2937;
+    --cor-texto-claro: #6b7280;
+    --cor-fundo: #f3f4f6;
+    --cor-branco: #ffffff;
+    --sombra: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --sombra-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --borda-radius: 12px;
+    --transicao: all 0.3s ease;
+}
+
+body {
+    font-family: var(--font-family);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: var(--cor-branco);
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    padding: 52px;
+}
+
+/* Form container */
+form, .dados-container {
+    background: var(--cor-branco);
+    padding: 2rem;
+    border-radius: var(--borda-radius);
+    box-shadow: var(--sombra);
+    max-width: 400px;
+    width: 100%;
+}
+
+/* Labels */
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--cor-texto);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Inputs */
+input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: var(--transicao);
+    margin-bottom: 1rem;
+    font-family: var(--font-family);
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+input::placeholder {
+    color: #9ca3af;
+}
+
+/* Buttons */
+button {
+    width: 100%;
+    padding: 0.875rem 1.5rem;
+    background: var(--cor-primaria);
+    color: var(--cor-branco);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transicao);
+    font-family: var(--font-family);
+}
+
+button:hover {
+    background: var(--cor-primaria-hover);
+    box-shadow: var(--sombra-hover);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Dados container specific */
+.dados-container {
+    margin-bottom: 1rem;
+}
+
+.dados-container p {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #e5e7eb;
+    color: var(--cor-texto);
+    display: flex;
+    justify-content: space-between;
+}
+
+.dados-container p:last-child {
+    border-bottom: none;
+}
+
+.dados-container strong {
+    color: var(--cor-texto-claro);
+    font-weight: 500;
+}
+
+.dados-container span {
+    font-weight: 600;
+    color: var(--cor-primaria);
+}
+
+/* Success message styling */
+.success-icon {
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    form, .dados-container {
+        padding: 1.5rem;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+form, .dados-container {
+    animation: fadeIn 0.5s ease-out;
+}
